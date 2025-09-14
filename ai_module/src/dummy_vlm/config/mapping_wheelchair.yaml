@@ -1,0 +1,341 @@
+platform: wheelchair
+use_lidar_odom: false
+detection_linear_state_time_bias: -0.05
+detection_angular_state_time_bias: 0.0
+image_processing_interval: 0.1
+visualize: true
+vis_interval: 0.5
+annotate_image: true
+
+prompts:  
+  sofa:
+    prompts:
+      - sofa
+      - couch
+    is_instance: true 
+  window:
+    prompts:
+      - window
+      - windows
+    is_instance: true
+  pillow:
+    prompts:
+      - pillow
+    is_instance: true
+  book:
+    prompts:
+      - book
+      - books
+    is_instance: true
+  stool:
+    prompts:
+      - stool
+    is_instance: true
+  lamp:
+    prompts:
+      - wall lamp
+      - lamp
+    is_instance: true
+  door:
+    prompts:
+      - door
+    is_instance: true
+  door_frame:
+    prompts:
+      - door frame
+    is_instance: true
+  wardrobe_doors:
+    prompts:
+      - wardrobe doors
+    is_instance: true
+  picture:  
+    prompts:
+      - picture
+    is_instance: true
+  painting:  
+    prompts:
+      - painting
+    is_instance: true
+  calligraphy_paintings:  
+    prompts:
+      - calligraphy paintings
+    is_instance: true
+  elephant_figurine:  
+    prompts:
+      - elephant figurine
+    is_instance: true
+  horse_figurine:  
+    prompts:
+      - horse figurine
+    is_instance: true
+  table:
+    prompts:
+      - table
+      - coffee table
+      - dining table
+      - dressing table
+      - bedside table
+      - round tables
+    is_instance: true
+  columns:
+    prompts:
+      - columns
+    is_instance: true
+  potted_plant:
+    prompts:
+      - potted plant
+      - plant pot
+      - plant
+    is_instance: true
+  hookah:
+    prompts:
+      - hookah
+    is_instance: true
+  tray:
+    prompts:
+      - tray
+    is_instance: true
+  chair:
+    prompts:
+      - chair
+      - black chair
+      - blue chair
+    is_instance: true
+  bowl:
+    prompts:
+      - bowl
+    is_instance: true
+  folding_screen:
+    prompts:
+      - folding screen
+    is_instance: true
+  projector_screen:
+    prompts:
+      - projector screen
+    is_instance: true
+  TV:
+    prompts:
+      - TV
+    is_instance: true
+  TV_remote:
+    prompts:
+      - TV remote
+    is_instance: truef
+  TV_cabinet:
+    prompts:
+      - TV cabinet
+    is_instance: true
+  clock:
+    prompts:
+      - clock
+    is_instance: true
+  knife rack:
+    prompts:
+      - knife rack
+    is_instance: true
+  trash_can:
+    prompts:
+      - trash can
+    is_instance: true
+  garbagebin:
+    prompts:
+      - garbage bin
+    is_instance: true
+  kettle:
+    prompts:
+      - kettle
+    is_instance: true
+  nightstand:
+    prompts:
+      - nightstand
+    is_instance: true
+  refrigerator:
+    prompts:
+      - refrigerator
+    is_instance: true
+  photo:
+    prompts:
+      - photo
+      - photos
+    is_instance: true
+  speaker:
+    prompts:
+      - speaker
+    is_instance: true
+  magazine:
+    prompts:
+      - magazine
+    is_instance: true
+  ottoman:
+    prompts:
+      - ottoman
+    is_instance: true
+  curtain:
+    prompts:
+      - curtain
+    is_instance: true
+  bed:
+    prompts:
+      - bed
+    is_instance: true
+  suitcase:
+    prompts:
+      - suitcase
+    is_instance: true
+  bench:
+    prompts:
+      - bench
+    is_instance: true
+  flowers:
+    prompts:
+      - flowers
+      - flower
+    is_instance: true
+  fireplace:
+    prompts:
+      - fireplace
+    is_instance: true
+  display_ledge:
+    prompts:
+      - display ledge
+    is_instance: true
+  lantern:
+    prompts:
+      - lantern
+    is_instance: true
+  vase:
+    prompts:
+      - vase
+    is_instance: true
+  stone_decoration:
+    prompts:
+      - stone decorations
+    is_instance: true
+  fossil_decoration:
+    prompts:
+      - fossil decorations
+    is_instance: true
+  sphere_decoration:
+    prompts:
+      - sphere decorations
+    is_instance: true
+  crystal_ball_decoration:
+    prompts:
+      - crystal ball decorations
+    is_instance: true
+  fan_decoration:
+    prompts:
+      - fan decorations
+    is_instance: true
+  sushi:
+    prompts:
+      - sushi
+    is_instance: true
+  jar:
+    prompts:
+      - jar
+    is_instance: true
+  pyramid_candle_holder:
+    prompts:
+      - pyramid candle holder
+    is_instance: true
+  cups:
+    prompts:
+      - cups
+    is_instance: true
+  paper_cup:
+    prompts:
+      - paper cup
+    is_instance: true
+  cup_of_coffee:
+    prompts:
+      - cup of coffee
+    is_instance: true
+  shelf:
+    prompts:
+      - shelf
+    is_instance: true
+  microwave:
+    prompts:
+      - microwave
+    is_instance: true
+  kitchen_counter:
+    prompts:
+      - kitchen counter
+    is_instance: true
+  soccer_ball:
+    prompts:
+      - soccer ball
+    is_instance: true
+  cabinet:
+    prompts:
+      - cabinet
+    is_instance: true
+  file_cabinet:
+    prompts:
+      - file cabinet
+    is_instance: true
+  phone:
+    prompts:
+      - phone
+    is_instance: true
+  bookcase:
+    prompts:
+      - bookcase
+    is_instance: true
+  mirror:
+    prompts:
+      - mirror
+    is_instance: true
+  stairs:
+    prompts:
+      - stairs
+    is_instance: true
+  computer_monitors:
+    prompts:
+      - computer monitors
+    is_instance: true
+  map_wall_decal:
+    prompts:
+      - map wall decal
+    is_instance: true
+  water_cooler:
+    prompts:
+      - water cooler
+    is_instance: true
+  box:
+    prompts:
+      - box
+    is_instance: true
+  whiteboard:
+    prompts:
+      - whiteboard
+    is_instance: true
+  folder:
+    prompts:
+      - folder
+    is_instance: true
+  exit_sign:
+    prompts:
+      - exit sign
+    is_instance: true
+  framed_records:  
+    prompts:
+      - framed records
+    is_instance: true
+  guitar:
+    prompts:
+      - guitar
+    is_instance: true
+  beer_bottle:
+    prompts:
+      - beer bottle
+    is_instance: true
+  easel:
+    prompts:
+      - easel
+    is_instance: true
+  toilet:
+    prompts:
+      - toilet 
+    is_instance: true  
