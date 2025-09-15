@@ -77,7 +77,7 @@ http://localhost:16552
 ```
 
 #### d. Send Questions via the Web Interface
-
+![alt text](config/image.png)
 
 
 

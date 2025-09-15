@@ -77,8 +77,7 @@ http://localhost:16552
 ```
 
 #### d. 在前端交互界面，发送question
-
-
+![alt text](config/image.png)
 
 
 # 二、创建docker过程
