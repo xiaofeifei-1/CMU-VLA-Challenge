@@ -4,7 +4,6 @@ import open3d as o3d
 from scipy.spatial.transform import Rotation
 from sklearn.decomposition import PCA
 
-# 自定义
 from dummy_vlm.semantic_map.utils import generate_colors
 
 class VisualizerBase():

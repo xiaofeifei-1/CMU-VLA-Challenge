@@ -1,18 +1,9 @@
 #!/usr/bin/env python
 
-# Author: Anand Mohan Singh
-# This script creates a state machine that interacts with ROS for Semantic mapping and answering spatial queries.
-# It also launches a Flask web server for a GUI to interact with the state machine.
 # Default link to access the web interface for GUI: http://localhost:16552
 
 import os
-
-# ----DEBUG----
-# new_path = "/home/vln20/Documents/Tommy/iros_ws/irosvla_ros1/ai_module"
-# os.chdir(new_path)
-# new_cwd = os.getcwd()
-# print(f"新工作目录: {new_cwd}")
-# ----DEBUG----
+# os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 
 # -------DEBUG------
 # print("curr_work_path:", os.getcwd())
@@ -21,8 +12,6 @@ import os
 # os.chdir(parent_dir)
 # print("curr_work_path:", os.getcwd())
 # -------DEBUG------
-
-os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 
 import json
 import threading
@@ -35,9 +24,9 @@ import pickle
 import numpy as np
 from enum import Enum
 
-import webbrowser  # 网页浏览器控制
-from flask import Flask, render_template, request  # Flask web框架
-from flask_socketio import SocketIO  # Flask-SocketIO实时通信
+import webbrowser 
+from flask import Flask, render_template, request  
+from flask_socketio import SocketIO  
 
 from std_msgs.msg import String
 from nav_msgs.msg import Odometry
@@ -81,7 +70,7 @@ class LLMPlannerNode:
 
         # semnatic map
         self.semantic_map_path = os.path.abspath('./semantic_map.pkl')
-        self.map_flag = True if os.path.exists(self.semantic_map_path) else False  # 是否存在 semantic_map.pkl
+        self.map_flag = True if os.path.exists(self.semantic_map_path) else False  # if semantic_map.pkl exited?
         # -----DEBUG-----
         # self.map_flag = False   
         # -----DEBUG-----
@@ -94,8 +83,8 @@ class LLMPlannerNode:
         # pub and sub
         self.freespace_sub = rospy.Subscriber('/traversable_area', PointCloud2, self.ques_handler.grid_map_handler.pointcloud_callback)
         self.caption_sub = rospy.Subscriber('/queried_captions', String, self.handle_captions, queue_size=1)
-        self.query_sub = rospy.Subscriber('/challenge_question', String, self.query_callback)    # 订阅问题输入话题
-        self.gohome_sub = rospy.Subscriber('/go_home', String, self.go_home_callback)           # 订阅返回原点命令话题
+        self.query_sub = rospy.Subscriber('/challenge_question', String, self.query_callback)    
+        self.gohome_sub = rospy.Subscriber('/go_home', String, self.go_home_callback)           
         self.pose_sub = rospy.Subscriber('/state_estimation', Odometry, self.handle_pose, queue_size=1)
         self.map_ready_sub = rospy.Subscriber('/map_ready', String, self.map_ready_callback)
 
@@ -110,7 +99,7 @@ class LLMPlannerNode:
 
     # =======callback========
     def map_ready_callback(self, msg):
-        if msg.data == "READY":  # 检查特定字符串
+        if msg.data == "READY":  
             self.map_ready = True
             self.log_info(f"Received map ready signal: {msg.data}")
 
@@ -253,7 +242,7 @@ class LLMPlannerNode:
             self.answer = self.ques_handler.process_question(self.question, self.object_dict, self.cur_pos)  
             self.log_info(f"Answer: {self.answer}")
 
-            socketio.emit('answer', {'answer':self.answer}, namespace='/')  # 通过SocketIO发送答案到界面
+            socketio.emit('answer', {'answer':self.answer}, namespace='/')  # SocketIO send answer
             self.answer_pub.publish(String(self.answer))
             
             self.state = State.ASK_QUESTION     # 3
@@ -302,38 +291,30 @@ def handle_connect():
 
 @app.route('/')
 def index():
-    return render_template('index.html')  # 加载​实时日志查看和问答系统​​的网页界面
+    return render_template('index.html') 
 
-# HTTP API 接收日志并转发到 Socket.IO
+# HTTP API transfer Socket.IO
 @app.route('/api/log', methods=['POST'])
 def handle_log():
     msg = request.json.get('msg', '')
     socketio.emit('map_update', {'message': msg}, namespace='/')
-    # print(f"转发日志: {msg}")  # DEBUG
+    # print(f"trans_logs: {msg}")  # DEBUG
     return {'status': 'success'}
 
 
 @socketio.on('submit_question')
 def handle_question(data):
     question = data.get('question', "")
-    # socketio.emit('log_update', {'log': llmp.logs}, namespace='/')
-    # llmp.logs = []
     if question:
         llmp.ask_question(question)  
         while llmp.get_current_state() != State.ASK_QUESTION:
-            # for log in llmp.logs:
-            #     socketio.emit('log_update', {'log': log})
-            # llmp.logs = []
-
             time.sleep(0.01)
-        # socketio.emit('answer', {'answer': llmp.get_last_answer()})
     else:
         socketio.emit('answer', {'answer': "No question provided."})
 
 @socketio.on('go_home')
 def handle_go_home():
     llmp.log_info("Go to Home button pressed.")
-    # Append home waypoint and publish it to the robot
     waypoints = [(0, 0)]  
     publish_waypoints(waypoints)  # pub：/way_point_with_heading
     
@@ -375,12 +356,12 @@ if __name__ == '__main__':
 # command：rosrun dummy_vlm llm_planner_node.py
 
 # ====qurey====
-# Numerical:
+# 1.Numerical:
 # How many pillows are on a sofa?
 
-# Instruction Following:
+# 2.Instruction Following:
 # First, go near the fireplace, then go to the window closest to the bookcase, and stop at the chair farthest from the mirror.
 
-# Object Reference:
+# 3.Object Reference:
 # Find the fossil decoration closest to the phone.
 

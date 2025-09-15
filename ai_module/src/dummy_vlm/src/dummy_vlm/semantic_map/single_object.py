@@ -3,8 +3,6 @@ from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 import open3d as o3d
 
-# 自定义
-# from semantic_map.utils import normalize_angles_to_pi, R_to_yaw, discretize_angles
 from .utils import normalize_angles_to_pi, R_to_yaw, discretize_angles
 
 DIMENSION_PRIORS = {

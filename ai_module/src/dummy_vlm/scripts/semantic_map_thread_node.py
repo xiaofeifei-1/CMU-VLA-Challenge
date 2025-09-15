@@ -78,7 +78,7 @@ try:
     sys.path.append(str(captioner_src_path))
     from dummy_vlm.captioner.captioning_backend import Captioner 
     print(f"Captioner available.")
-    # captioner_not_found = True  # 测试使用: 决定是否开启 captioner
+    # captioner_not_found = True  # DEBUG
 except ModuleNotFoundError:
     captioner_not_found = True
     print(f"Captioner not found. Fall back to no captioning version.")
@@ -159,11 +159,11 @@ class SemanticMapNode:
         self.last_camera_odom = None
         self.last_vis_stamp = 0.0
 
-        self.odom_cbk_lock = threading.Lock()            # 传感器回调锁，多线程专用
+        self.odom_cbk_lock = threading.Lock()            
         self.lidar_odom_cbk_lock = threading.Lock()
         self.cloud_cbk_lock = threading.Lock()
         self.rgb_cbk_lock = threading.Lock()
-        self.mapping_processing_lock = threading.Lock()  # 建图锁
+        self.mapping_processing_lock = threading.Lock()  
 
         # parameters
         self.platform = config.get('platform', 'wheelchair')
@@ -187,7 +187,7 @@ class SemanticMapNode:
             Annotate image: {self.ANNOTATE}'
         )
 
-        mask_predictor, grounding_processor, grounding_model = self.load_models(device=device)   # 这里为什么不传入device
+        mask_predictor, grounding_processor, grounding_model = self.load_models(device=device)   
         self.mask_predictor = mask_predictor
         self.grounding_processor = grounding_processor
         self.grounding_model = grounding_model
@@ -205,7 +205,7 @@ class SemanticMapNode:
         self.pos_change_threshold = 0.05
 
         self.device = device  # cuda
-        self.do_visualize_with_rerun = False   # rerun可视化:True
+        self.do_visualize_with_rerun = False   # rerun:True
 
         if captioner_not_found:
             self.captioner = None
@@ -225,7 +225,7 @@ class SemanticMapNode:
                                     label_template=self.label_template, 
                                     captioner=self.captioner, 
                                     visualize=self.do_visualize_with_rerun,
-                                    log_info=self.log_info  # log_info()函数
+                                    log_info=self.log_info  # log_info()
                                 )
 
         if self.ANNOTATE:
@@ -317,8 +317,8 @@ class SemanticMapNode:
         self.obj_box_pub = rospy.Publisher('/obj_boxes', MarkerArray, queue_size=10)
         self.obj_text_pub = rospy.Publisher('/obj_labels', MarkerArray, queue_size=10)
 
-        self.freespace_pub = rospy.Publisher('/traversable_area_ex', PointCloud2, queue_size=5)   # 暂时未用
-        self.annotated_image_pub = rospy.Publisher('/annotated_image', Image, queue_size=10)   # 暂时未用
+        self.freespace_pub = rospy.Publisher('/traversable_area_ex', PointCloud2, queue_size=5)   # no_use
+        self.annotated_image_pub = rospy.Publisher('/annotated_image', Image, queue_size=10)   # no_use
         self.map_ready_pub = rospy.Publisher('/map_ready', String, queue_size=5)
 
         # ============timer============
@@ -336,30 +336,10 @@ class SemanticMapNode:
 
         self.log_info('Semantic mapping node has been started!')
 
-    # def log_info(self, msg):
-    #     self.log_online(f"[{rospy.get_name()}]: {str(msg)}")
-    #     rospy.loginfo(f"[{rospy.get_name()}]: {str(msg)}")  
-
-    # def log_warn(self, msg):
-    #     self.log_online(f"[{rospy.get_name()}]: {str(msg)}")
-    #     rospy.logwarn(f"[{rospy.get_name()}]: {str(msg)}") 
-
-    # def log_online(self, msg):
-    #     try:
-    #         response = requests.post(
-    #             'http://localhost:16552/api/log',
-    #             json={'msg': msg},
-    #             timeout=2  # timeout
-    #         )
-    #         # print(f"日志发送状态: {response.status_code}")
-    #     except Exception as e:
-    #         # print(f"发送失败: {e}")
-    #         pass
-
     def load_models(
         self, dino_id="IDEA-Research/grounding-dino-base", sam2_id="facebook/sam2-hiera-large", device="cpu"
     ):
-        mask_predictor = SAM2ImagePredictor.from_pretrained(sam2_id, device=device)  # 这里需要修改
+        mask_predictor = SAM2ImagePredictor.from_pretrained(sam2_id, device=device) 
         grounding_processor = AutoProcessor.from_pretrained(dino_id)
         grounding_model = AutoModelForZeroShotObjectDetection.from_pretrained(dino_id).to(
             device
@@ -379,11 +359,11 @@ class SemanticMapNode:
             self.detection_stamps.append(det_stamp)
 
             while len(self.rgb_stack) > 10:
-                self.detection_stamps.pop(0)  # 每帧图像的时间戳（对齐用）
+                self.detection_stamps.pop(0)  
                 # self.detections_stack.pop(0)
-                self.rgb_stack.pop(0)   # 图像帧队列（最多保留10张）
+                self.rgb_stack.pop(0)   
                 
-            self.new_detection = True   # 标志位，表示有新图像来了
+            self.new_detection = True   
               
     def cloud_callback(self, msg):
         # sub：'/registered_scan'
@@ -398,7 +378,7 @@ class SemanticMapNode:
 
     def lidar_odom_callback(self, msg) -> None:
         # sub: '/aft_mapped_to_init_incremental'
-        with self.lidar_odom_cbk_lock:  # 保护写入
+        with self.lidar_odom_cbk_lock:  
             odom = {}
             odom['position'] = [msg.pose.pose.position.x, msg.pose.pose.position.y, msg.pose.pose.position.z]
             odom['orientation'] = [msg.pose.pose.orientation.x, msg.pose.pose.orientation.y, msg.pose.pose.orientation.z, msg.pose.pose.orientation.w]
@@ -419,7 +399,7 @@ class SemanticMapNode:
 
     def odom_callback(self, msg):
         # sub: '/state_estimation'
-        with self.odom_cbk_lock:  # 保护写入
+        with self.odom_cbk_lock:  
             odom = {}
             odom['position'] = [msg.pose.pose.position.x, msg.pose.pose.position.y, msg.pose.pose.position.z]
             odom['orientation'] = [msg.pose.pose.orientation.x, msg.pose.pose.orientation.y, msg.pose.pose.orientation.z, msg.pose.pose.orientation.w]
@@ -433,7 +413,7 @@ class SemanticMapNode:
         # sub: '/object_query'
         query_list = json.loads(query_str.data)
         self.queried_captions = None     # To stop publishing the captions in the other thread (TODO: improve the way concurrency in handled in the entire system)
-        # =========核心代码：Qwen2.5 模型进行过滤===========
+        # =========core_code：Qwen2.5 模型进行过滤===========
         self.queried_captions = self.captioner.query_clip_features(query_list, self.cur_pos, self.cur_orient)
         # self.log_info(self.queried_captions) 
         self.log_info("Be required self.queried_captions!")
@@ -459,24 +439,18 @@ class SemanticMapNode:
                 self.freespace_pcl
             )
 
-            # 5.降采样处理（减少点云密度）
-            voxel_size = 0.05  # 体素大小（5厘米）
-            merged_pcd = merged_pcd.voxel_down_sample(voxel_size)  # 执行降采样
-
-            # 6.更新自由空间点云
-            self.freespace_pcl = np.asarray(merged_pcd.points)   # 转换回NumPy数组
-
-            # 7.记录当前位置（用于下次位置比较）
+            voxel_size = 0.05  
+            merged_pcd = merged_pcd.voxel_down_sample(voxel_size)  
+            self.freespace_pcl = np.asarray(merged_pcd.points)   
             self.cur_pos_for_freespace = self.cur_pos.copy()
             
-        # 8. 发布处理后的自由空间点云
-        self.publish_freespace(self.freespace_pcl)   # 发布话题：'/traversable_area'
+        self.publish_freespace(self.freespace_pcl) 
     
     
     def publish_freespace(self, freespace: np.ndarray):
-        stamp = rospy.Time.now()  # 获取当前 ROS1 时间戳
+        stamp = rospy.Time.now()
         msg = ros1_bag_utils.create_point_cloud(freespace[:, :3], stamp, frame_id="map")
-        self.freespace_pub.publish(msg)   # 发布话题：'/traversable_area_ex'  暂时不要发布，因为会和原本的模块产生冲突
+        self.freespace_pub.publish(msg)   # pub：'/traversable_area_ex'. 
     # =================callback====================
 
     def inference(self, cv_image):
@@ -618,7 +592,6 @@ class SemanticMapNode:
                 # ---------====调用类：返回一个列表，每个元素是一个物体的3D点云，已转换到世界坐标系----------- image_anno是可变对象
                 self.cloud_img_fusion.generate_seg_cloud(cloud_body, masks, labels, confidences, R_b2w, t_b2w, image_src=image_anno)
 
-                # ---------保存图像--------
                 cv2.imwrite(os.path.join(self.ANNOTATE_OUT_DIR, f"{detection_stamp}.png"), image_anno)
                 cv2.imwrite(os.path.join(self.VERBOSE_ANNOTATE_OUT_DIR, f"{detection_stamp}.png"), image_verbose)
 
@@ -756,7 +729,7 @@ class SemanticMapNode:
             self.last_cam_odom = camera_odom
             if not self.mapping_processing_lock.locked():
                 # =============这里调用map建图模块：新线程程序入口===============
-                # 只调用了这一次
+                # only once
                 # 在后台新建一个线程来执行建图相关的处理任务，处理内容包括输入图像、相机位姿、检测结果和点云等数据，从而实现异步建图或语义融合，不会阻塞主程序流程
                 threading.Thread(target=self.mapping_processing, args=(image, camera_odom, detections, detection_stamp, neighboring_cloud)).start()
 
@@ -766,7 +739,7 @@ class SemanticMapNode:
         if self.queried_captions is None:
             return
         queried_caption_str = json.dumps(self.queried_captions)
-        self.caption_pub.publish(String(data=queried_caption_str))   # 发布话题：'/queried_captions'
+        self.caption_pub.publish(String(data=queried_caption_str))   # pub：'/queried_captions'
 
     # ---------sub map-------
     def publish_map(self, stamp):
@@ -787,7 +760,7 @@ class SemanticMapNode:
 
         bbox_msg_list, text_msg_list, ros_pcd = self.obj_mapper.to_ros1_msgs(stamp)   # ===self.obj_mapper
         if ros_pcd is not None:
-            self.obj_cloud_pub.publish(ros_pcd)   # 发布话题：'/obj_points'
+            self.obj_cloud_pub.publish(ros_pcd)   # pub：'/obj_points'
             
         for msg in bbox_msg_list:
             bbox_marker_array_list.append(msg)
@@ -796,12 +769,11 @@ class SemanticMapNode:
 
         if len(bbox_marker_array_list) > 1:
             bbox_marker_array_msg.markers = bbox_marker_array_list
-            self.obj_box_pub.publish(bbox_marker_array_msg)  # 发布话题：‘/obj_box_pub’
+            self.obj_box_pub.publish(bbox_marker_array_msg)  # pub：‘/obj_box_pub’
         if len(text_marker_array_list) > 1:
             text_marker_array_msg.markers = text_marker_array_list
-            self.obj_text_pub.publish(text_marker_array_msg)   # 发布话题：'/obj_labels'
+            self.obj_text_pub.publish(text_marker_array_msg)   # pub：'/obj_labels'
             
-    # ---------发布话题-------
 
     def cleanup(self):
         self.log_info("Cleaning up resources...")

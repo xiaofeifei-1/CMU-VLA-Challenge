@@ -1,4 +1,7 @@
 <launch>
+
+  <node name="llm_planner_node" pkg="dummy_vlm" type="run_flask.py" output="screen"/>
+
   <arg name="config" default="$(find dummy_vlm)/config/mapping_wheelchair.yaml"/>
   <arg name="captioner_batch_size" default="8"/>
   
@@ -6,8 +9,6 @@
     <param name="config" value="$(arg config)"/>
     <param name="captioner_batch_size" value="$(arg captioner_batch_size)"/>
   </node>
-
-  <node name="llm_planner_node" pkg="dummy_vlm" type="run_flask.py" output="screen"/>
 
 </launch>
 

@@ -5,7 +5,6 @@ import numpy as np
 import torch
 
 class SemanticDictSaver:
-    # ------------保存和加载语义字典--------------
     
     def __init__(self, save_path: str, device: str = "cuda:0"):
         self.save_path = save_path

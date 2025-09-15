@@ -3,7 +3,7 @@ import requests
 from std_msgs.msg import String
 from flask_socketio import SocketIO
 
-# 全局变量（会在主入口初始化）
+# 全局变量（会在主函数入口处，初始化）
 _socketio = None
 _log_pub = None
 
@@ -68,7 +68,7 @@ def log_map_info(msg):
         if _log_pub:
             _log_pub.publish(String(full_msg))
     else:
-        print(f"[INFO]: {msg}")  # ROS未初始化时的回退
+        print(f"[INFO]: {msg}")  
 
 def log_map_warn(msg):
     if rospy.core.is_initialized():

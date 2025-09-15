@@ -32,9 +32,7 @@ install(DIRECTORY data/
 
 # 安装Python脚本到ROS包的bin目录
 catkin_install_python(PROGRAMS
-  scripts/llm_planner_node.py
   scripts/run_flask.py
-  scripts/llm_query_publisher.py
   scripts/semantic_map_thread_node.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )

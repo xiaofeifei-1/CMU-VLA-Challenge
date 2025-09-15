@@ -11,7 +11,6 @@ from visualization_msgs.msg import MarkerArray
 from sensor_msgs.msg import PointCloud2
 from rospy.msg import serialize_message
 
-# 自定义的包
 from dummy_vlm.semantic_map.cloud_image_fusion import CloudImageFusion
 from dummy_vlm.semantic_map.single_object import SingleObject, AdjacencyGraph
 from dummy_vlm.semantic_map.tools import ros1_bag_utils as ros1_bag_utils
